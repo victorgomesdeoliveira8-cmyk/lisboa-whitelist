@@ -427,22 +427,13 @@ client.on(Events.InteractionCreate, async interaction => {
     }
 
     // BOTÃO INICIAR
-    if (interaction.isButton()) {
+if (interaction.isButton()) {
 
-      if (interaction.customId === "mta:release") {
-  return interaction.showModal(createReleaseModal());
-}
-        if (pending) {
-          return interaction.reply({
-            content: "Você já possui uma candidatura em análise.",
-            ephemeral: true
-          });
-        }
+  if (interaction.customId === "mta:release") {
+    return interaction.showModal(createReleaseModal());
+  }
 
-        return interaction.showModal(createModal());
-      }
-
-      // APROVAR / REPROVAR LIBERAÇÃO MTA
+  // APROVAR / REPROVAR LIBERAÇÃO MTA
       if (
         interaction.customId.startsWith("mta:approve:") ||
         interaction.customId.startsWith("mta:reject:")
@@ -654,10 +645,9 @@ client.on(Events.InteractionCreate, async interaction => {
       }
     }
 
-    // ENVIO DO FORMULÁRIO
-    if (interaction.isModalSubmit()) {
+// ENVIO DO FORMULÁRIO
+if (interaction.isModalSubmit()) {
 
-      if (interaction.customId === "mta:release:form") {
 // ======================================
 // RECEBER CÓDIGO DE LIBERAÇÃO DO MTA
 // ======================================
@@ -770,11 +760,10 @@ if (interaction.customId === "mta:release:form") {
           throw error;
         }
 
-        return interaction.editReply(
+                return interaction.editReply(
           "✅ Sua whitelist foi enviada para análise da equipe Lisboa Roleplay!"
         );
       }
-    }
 
   } catch (error) {
     console.error("Erro na interação:", error);
