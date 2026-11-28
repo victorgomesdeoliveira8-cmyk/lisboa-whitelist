@@ -57,6 +57,18 @@ const CONFIG = {
 // LIBERAÇÕES DO MTA
 // ======================================
 
+const fs = require("fs");
+
+const databaseDir = path.join(__dirname, "database");
+
+fs.mkdirSync(databaseDir, { recursive: true });
+
+const db = new Database(
+  path.join(databaseDir, "lisboa.sqlite")
+);
+
+db.pragma("journal_mode = WAL");
+
 db.exec(`
   CREATE TABLE IF NOT EXISTS mta_releases (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -75,11 +87,6 @@ db.exec(`
 // BANCO DE DADOS
 // ======================================
 
-const db = new Database(
-  path.join(__dirname, "database", "lisboa.sqlite")
-);
-
-db.pragma("journal_mode = WAL");
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS applications (
@@ -97,7 +104,7 @@ db.exec(`
     redeemed_at TEXT,
     mta_account TEXT
   );
-
+`);
 // ======================================
 // CONSULTAS DAS LIBERAÇÕES MTA
 // ======================================
