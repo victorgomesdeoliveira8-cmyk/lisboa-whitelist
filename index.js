@@ -978,7 +978,7 @@ async function start() {
   try {
     await registerCommands();
 
-    app.listen(CONFIG.port, "127.0.0.1", () => {
+    app.listen(CONFIG.port, "0.0.0.0", () => {
       console.log(`API Lisboa iniciada na porta ${CONFIG.port}`);
     });
 
