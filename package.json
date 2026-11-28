@@ -1,0 +1,16 @@
+
+{
+  "name": "lisboa-whitelist",
+  "version": "1.0.0",
+  "description": "Sistema de whitelist Lisboa Roleplay",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "better-sqlite3": "^11.8.1"
+  }
+}
